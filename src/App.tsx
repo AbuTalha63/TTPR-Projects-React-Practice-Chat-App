@@ -1,35 +1,51 @@
-// import {useState} from 'react';
-// import {Message} from './components/Message';
+import {useState} from 'react';
+import Message from './components/Message';
 import './App.css';
 
 const App = () => {
-	//
-	// Business logic
-	//
+    //
+    // business logic
+    //
 
+    /*
+    const messages = [
+        "Argentina",
+        "Bolivia",
+        "Cambodia",
+    ];
+    */
 
+    const [messages, setMessages] = useState([]);
 
-	const messages = [
-		"Cambodia",
-		"Pakistan",
-		"Nepal",
-		"USA",
-		"Test 123",
-	];
+    return <>
+        <h1>
+            Chatroom
+        </h1>
 
-	return <>
+        {
+            messages.map(
+                (text, index) => <Message key={index} text={text} />
+                )
+        }
 
-		<h1>Chat room Project</h1>
-		<p>Hello world</p>
-		<p>This is a test message</p>
-		{
-			messages.map(
-				(text) => <p>
-					{text}
-				</p>
-			)
-		}
-	</>;
+        <form onSubmit={(event) => {
+            event.preventDefault();
+
+            // determine what the new message is
+            const new_message = event.target.incoming_text.value;
+
+            // add the new message to the message state
+            setMessages([...messages, new_message]);
+
+            // note: this is not best practice in react but it works for now
+            document.getElementById('incoming_text').value = '';
+        }}>
+        <input name='incoming_text' id='incoming_text' />
+        <button type='submit'>
+            send
+        </button>
+        </form>
+    </>;
 }
 
 export default App;
